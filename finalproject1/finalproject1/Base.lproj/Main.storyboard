@@ -562,6 +562,8 @@
                         <outletCollection property="factViews" destination="dfP-Vw-019" collectionClass="NSMutableArray" id="dtv-c02-119"/>
                         <outletCollection property="factViews" destination="dfR-Vw-019" collectionClass="NSMutableArray" id="dtv-c03-120"/>
                         <segue destination="rdv-Vc-060" kind="show" identifier="showReader" id="dtv-Sg-054"/>
+                        <segue destination="asn-Nc-200" kind="presentation" identifier="presentAddToShelf" id="dtv-Sg-255"/>
+                        <outlet property="addToShelfButton" destination="dbt-Ad-047" id="dtv-o17-256"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dtv-Fr-053" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -647,9 +649,273 @@
             </objects>
             <point key="canvasLocation" x="2580" y="64.788732394366207"/>
         </scene>
+        <!--Add to Shelf Navigation-->
+        <scene sceneID="asn-Sc-203">
+            <objects>
+                <navigationController id="asn-Nc-200" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="asn-Nb-201">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="asv-Vc-210" kind="relationship" relationship="rootViewController" id="asn-Rs-202"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="asn-Fr-204" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1660" y="1000"/>
+        </scene>
+        <!--Add to Shelf-->
+        <scene sceneID="asv-Sc-211">
+            <objects>
+                <viewController id="asv-Vc-210" customClass="AddToShelfViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="asv-Vw-239">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Sv-240">
+                                <rect key="frame" x="0.0" y="56" width="393" height="752"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Fs-212">
+                                        <rect key="frame" x="16" y="16" width="361" height="520"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Hs-213">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="72"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Cv-214">
+                                                        <rect key="frame" x="0.0" y="0.0" width="48" height="72"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="48" id="asv-Cw-260"/>
+                                                            <constraint firstAttribute="height" constant="72" id="asv-Ch-261"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Ts-215">
+                                                        <rect key="frame" x="60" y="16" width="301" height="40"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Hobbit" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Tl-216">
+                                                                <rect key="frame" x="0.0" y="0.0" width="301" height="20.333333333333332"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="J.R.R. Tolkien" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Au-217">
+                                                                <rect key="frame" x="0.0" y="22.333333333333332" width="301" height="18"/>
+                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Ss-218" userLabel="Status Section">
+                                                <rect key="frame" x="0.0" y="94" width="361" height="62"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Status" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Sl-219">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Sg-220">
+                                                        <rect key="frame" x="0.0" y="30" width="361" height="33"/>
+                                                        <segments>
+                                                            <segment title="Want to Read"/>
+                                                            <segment title="Reading"/>
+                                                            <segment title="Read"/>
+                                                        </segments>
+                                                    </segmentedControl>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Rs-221" userLabel="Rating Section">
+                                                <rect key="frame" x="0.0" y="178" width="361" height="70"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My rating" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Rl-222">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="asv-St-223" userLabel="Stars">
+                                                        <rect key="frame" x="0.0" y="26" width="361" height="44"/>
+                                                        <subviews>
+                                                            <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-B1-224">
+                                                                <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="44" id="asv-W1-270"/>
+                                                                    <constraint firstAttribute="height" constant="44" id="asv-H1-271"/>
+                                                                </constraints>
+                                                                <state key="normal" image="star" catalog="system">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="starTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-A1-280"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-B2-225">
+                                                                <rect key="frame" x="48" y="0.0" width="44" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="44" id="asv-W2-272"/>
+                                                                    <constraint firstAttribute="height" constant="44" id="asv-H2-273"/>
+                                                                </constraints>
+                                                                <state key="normal" image="star" catalog="system">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="starTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-A2-281"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-B3-226">
+                                                                <rect key="frame" x="96" y="0.0" width="44" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="44" id="asv-W3-274"/>
+                                                                    <constraint firstAttribute="height" constant="44" id="asv-H3-275"/>
+                                                                </constraints>
+                                                                <state key="normal" image="star" catalog="system">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="starTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-A3-282"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-B4-227">
+                                                                <rect key="frame" x="144" y="0.0" width="44" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="44" id="asv-W4-276"/>
+                                                                    <constraint firstAttribute="height" constant="44" id="asv-H4-277"/>
+                                                                </constraints>
+                                                                <state key="normal" image="star" catalog="system">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="starTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-A4-283"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-B5-228">
+                                                                <rect key="frame" x="192" y="0.0" width="44" height="44"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="44" id="asv-W5-278"/>
+                                                                    <constraint firstAttribute="height" constant="44" id="asv-H5-279"/>
+                                                                </constraints>
+                                                                <state key="normal" image="star" catalog="system">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="starTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-A5-284"/>
+                                                                </connections>
+                                                            </button>
+                                                            <view contentMode="scaleToFill" horizontalHuggingPriority="1" horizontalCompressionResistancePriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Sp-229" userLabel="Spacer">
+                                                                <rect key="frame" x="240" y="0.0" width="121" height="44"/>
+                                                            </view>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Fr-230" userLabel="Favorite Row">
+                                                <rect key="frame" x="0.0" y="270" width="361" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Favorite" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Fl-231">
+                                                        <rect key="frame" x="0.0" y="4.6666666666666679" width="304" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Sw-232">
+                                                        <rect key="frame" x="312" y="0.0" width="51" height="31"/>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Ns-233" userLabel="Note Section">
+                                                <rect key="frame" x="0.0" y="323" width="361" height="130"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Note" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Nl-234">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Tv-235">
+                                                        <rect key="frame" x="0.0" y="30" width="361" height="100"/>
+                                                        <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="100" id="asv-Th-236"/>
+                                                        </constraints>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                    </textView>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="asv-Rm-237">
+                                                <rect key="frame" x="0.0" y="475" width="361" height="45"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="Remove from Shelf">
+                                                    <color key="baseForegroundColor" systemColor="systemRedColor"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="removeTapped:" destination="asv-Vc-210" eventType="touchUpInside" id="asv-Ra-238"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="asv-Fs-212" firstAttribute="top" secondItem="asv-Cg-241" secondAttribute="top" constant="16" id="asv-k1-290"/>
+                                    <constraint firstItem="asv-Fs-212" firstAttribute="leading" secondItem="asv-Cg-241" secondAttribute="leading" constant="16" id="asv-k2-291"/>
+                                    <constraint firstItem="asv-Cg-241" firstAttribute="trailing" secondItem="asv-Fs-212" secondAttribute="trailing" constant="16" id="asv-k3-292"/>
+                                    <constraint firstItem="asv-Cg-241" firstAttribute="bottom" secondItem="asv-Fs-212" secondAttribute="bottom" constant="16" id="asv-k4-293"/>
+                                    <constraint firstItem="asv-Fs-212" firstAttribute="width" secondItem="asv-Fg-242" secondAttribute="width" constant="-32" id="asv-k5-294"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="asv-Cg-241"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="asv-Fg-242"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="asv-Sa-243"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="asv-Sv-240" firstAttribute="top" secondItem="asv-Sa-243" secondAttribute="top" id="asv-k6-295"/>
+                            <constraint firstItem="asv-Sv-240" firstAttribute="leading" secondItem="asv-Vw-239" secondAttribute="leading" id="asv-k7-296"/>
+                            <constraint firstAttribute="trailing" secondItem="asv-Sv-240" secondAttribute="trailing" id="asv-k8-297"/>
+                            <constraint firstAttribute="bottom" secondItem="asv-Sv-240" secondAttribute="bottom" id="asv-k9-298"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Add to Shelf" id="asv-Ni-250">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="asv-Cb-251">
+                            <connections>
+                                <action selector="cancelTapped:" destination="asv-Vc-210" id="asv-Ca-252"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" style="done" systemItem="save" id="asv-Sb-253">
+                            <connections>
+                                <action selector="saveTapped:" destination="asv-Vc-210" id="asv-Sa-254"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="authorLabel" destination="asv-Au-217" id="asv-o1-300"/>
+                        <outlet property="coverImageView" destination="asv-Cv-214" id="asv-o2-301"/>
+                        <outlet property="favoriteSwitch" destination="asv-Sw-232" id="asv-o3-302"/>
+                        <outlet property="noteTextView" destination="asv-Tv-235" id="asv-o4-303"/>
+                        <outlet property="removeButton" destination="asv-Rm-237" id="asv-o5-304"/>
+                        <outlet property="statusSegmentedControl" destination="asv-Sg-220" id="asv-o6-305"/>
+                        <outlet property="titleLabel" destination="asv-Tl-216" id="asv-o7-306"/>
+                        <outletCollection property="starButtons" destination="asv-B1-224" collectionClass="NSMutableArray" id="asv-c1-307"/>
+                        <outletCollection property="starButtons" destination="asv-B2-225" collectionClass="NSMutableArray" id="asv-c2-308"/>
+                        <outletCollection property="starButtons" destination="asv-B3-226" collectionClass="NSMutableArray" id="asv-c3-309"/>
+                        <outletCollection property="starButtons" destination="asv-B4-227" collectionClass="NSMutableArray" id="asv-c4-310"/>
+                        <outletCollection property="starButtons" destination="asv-B5-228" collectionClass="NSMutableArray" id="asv-c5-311"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="asv-Fr-213b" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2580" y="1000"/>
+        </scene>
     </scenes>
     <resources>
         <image name="book" catalog="system" width="128" height="99"/>
+        <image name="star" catalog="system" width="128" height="116"/>
         <image name="book.closed" catalog="system" width="111" height="128"/>
         <image name="wifi.exclamationmark" catalog="system" width="128" height="114"/>
         <systemColor name="labelColor">
@@ -666,6 +932,9 @@
         </systemColor>
         <systemColor name="systemGreenColor">
             <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

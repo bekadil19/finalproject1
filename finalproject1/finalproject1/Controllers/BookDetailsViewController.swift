@@ -34,6 +34,7 @@ final class BookDetailsViewController: UIViewController {
     @IBOutlet private weak var descriptionLabel: UILabel!
 
     @IBOutlet private weak var readButton: UIButton!
+    @IBOutlet private weak var addToShelfButton: UIButton!
 
     // MARK: - Properties
 
@@ -43,7 +44,9 @@ final class BookDetailsViewController: UIViewController {
     private let bookService = BookService.shared
     /// Link to the free text on Project Gutenberg, if this book has one.
     private var freeTextURL: URL?
+    private let shelfStorage = ShelfStorage.shared
     private let readerSegueIdentifier = "showReader"
+    private let addToShelfSegueIdentifier = "presentAddToShelf"
     private let maxSubjects = 5
 
     // MARK: - Lifecycle
@@ -53,6 +56,7 @@ final class BookDetailsViewController: UIViewController {
         setupAppearance()
         guard let book else { return }
         showBasicInfo(of: book)
+        updateShelfButton()
         loadDetails()
         loadRating()
         findFreeEdition()
@@ -61,10 +65,22 @@ final class BookDetailsViewController: UIViewController {
     // MARK: - Navigation
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        guard segue.identifier == readerSegueIdentifier,
-              let reader = segue.destination as? ReaderViewController else { return }
-        reader.textURL = freeTextURL
-        reader.bookTitle = book?.title
+        switch segue.identifier ?? "" {
+        case readerSegueIdentifier:
+            guard let reader = segue.destination as? ReaderViewController else { return }
+            reader.textURL = freeTextURL
+            reader.bookTitle = book?.title
+        case addToShelfSegueIdentifier:
+            // The form is wrapped in its own navigation controller (for the Cancel / Save buttons).
+            guard let navigation = segue.destination as? UINavigationController,
+                  let form = navigation.topViewController as? AddToShelfViewController,
+                  let book else { return }
+            form.book = book
+            form.existingEntry = shelfStorage.entry(for: book)
+            form.delegate = self
+        default:
+            break
+        }
     }
 
     // MARK: - Actions
@@ -74,7 +90,7 @@ final class BookDetailsViewController: UIViewController {
     }
 
     @IBAction private func addToShelfTapped(_ sender: UIButton) {
-        // Stage 5: present the Add to Shelf screen here.
+        performSegue(withIdentifier: addToShelfSegueIdentifier, sender: nil)
     }
 
     @IBAction private func retryTapped(_ sender: UIButton) {
@@ -165,6 +181,16 @@ final class BookDetailsViewController: UIViewController {
 
     // MARK: - UI updates
 
+    /// "Add to Shelf" for a new book, "Edit · Reading" for a book that is already saved.
+    private func updateShelfButton() {
+        guard let book else { return }
+        if let entry = shelfStorage.entry(for: book) {
+            addToShelfButton.configuration?.title = "Edit · \(entry.status.title)"
+        } else {
+            addToShelfButton.configuration?.title = "Add to Shelf"
+        }
+    }
+
     private func render(_ state: DetailsState) {
         loadingView.isHidden = true
         errorView.isHidden = true
@@ -199,5 +225,21 @@ final class BookDetailsViewController: UIViewController {
         let mainPart = text.components(separatedBy: "----------").first ?? text
         let trimmed = mainPart.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+}
+
+// MARK: - AddToShelfViewControllerDelegate
+
+/// Data comes back from the Add to Shelf screen here.
+extension BookDetailsViewController: AddToShelfViewControllerDelegate {
+
+    func addToShelfViewController(_ controller: AddToShelfViewController, didSave entry: ShelfEntry) {
+        shelfStorage.save(entry)
+        updateShelfButton()
+    }
+
+    func addToShelfViewController(_ controller: AddToShelfViewController, didRemove book: Book) {
+        shelfStorage.remove(book)
+        updateShelfButton()
     }
 }
