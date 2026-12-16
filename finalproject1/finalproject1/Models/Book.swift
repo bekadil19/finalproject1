@@ -1,6 +1,5 @@
 import Foundation
 
- https://openlibrary.org/search.json
 struct SearchResponse: Decodable {
     let numFound: Int
     let docs: [Book]
