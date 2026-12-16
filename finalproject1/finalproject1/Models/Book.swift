@@ -23,6 +23,7 @@ struct Book: Codable, Hashable {
     let ebookAccess: String?     // "public", "borrowable", "printdisabled", "no_ebook"
     let archiveIDs: [String]?    // Internet Archive identifiers
     let pages: Int?
+    let gutenbergIDs: [String]?  // Project Gutenberg book numbers, if the book is free there
 
     enum CodingKeys: String, CodingKey {
         case key
@@ -34,6 +35,7 @@ struct Book: Codable, Hashable {
         case ebookAccess = "ebook_access"
         case archiveIDs = "ia"
         case pages = "number_of_pages_median"
+        case gutenbergIDs = "id_project_gutenberg"
     }
 }
 
@@ -62,13 +64,19 @@ extension Book {
         return URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-\(size.rawValue).jpg")
     }
 
-    var readerURL: URL? {
-        guard let identifier = archiveIDs?.first else { return nil }
-        return URL(string: "https://archive.org/details/\(identifier)")
+    /// Plain-text version of the book on Project Gutenberg (gutenberg.org is reachable, archive.org is not).
+    var gutenbergTextURL: URL? {
+        guard let id = gutenbergIDs?.first else { return nil }
+        return URL(string: "https://www.gutenberg.org/ebooks/\(id).txt.utf-8")
     }
 
-
+    /// True when the book can be opened in our reader right away.
     var isFreeToRead: Bool {
-        ebookAccess == "public" && readerURL != nil
+        gutenbergTextURL != nil
+    }
+
+    /// Old books are usually in the public domain, so they are worth checking on Project Gutenberg.
+    var mightBeFree: Bool {
+        ebookAccess == "public" || (firstPublishYear ?? Int.max) < 1930
     }
 }

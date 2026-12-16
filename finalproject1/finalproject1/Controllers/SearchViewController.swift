@@ -36,6 +36,7 @@ final class SearchViewController: UIViewController {
     private let bookService = BookService.shared
     private let shelfStorage = ShelfStorage.shared
     private let defaultQuery = "classic novels"
+    private let detailsSegueIdentifier = "showDetails"
 
     private var books: [Book] = []
     private var lastQuery = ""
@@ -82,6 +83,16 @@ final class SearchViewController: UIViewController {
         if state.showsResults {
             showResults()
         }
+    }
+
+    // MARK: - Navigation
+
+    /// Passes the tapped book forward to the details screen.
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard segue.identifier == detailsSegueIdentifier,
+              let details = segue.destination as? BookDetailsViewController,
+              let book = sender as? Book else { return }
+        details.book = book
     }
 
     // MARK: - Actions
@@ -179,8 +190,8 @@ extension SearchViewController: UITableViewDataSource {
 extension SearchViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // Stage 4: open the details screen here.
-        tableView.deselectRow(at: indexPath, animated: true)
+        let book = visibleBooks[indexPath.row]
+        performSegue(withIdentifier: detailsSegueIdentifier, sender: book)
     }
 }
 

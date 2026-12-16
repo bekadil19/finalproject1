@@ -11,7 +11,8 @@ final class BookService {
     private let session: URLSession
     private let decoder = JSONDecoder()
     private let baseURL = "https://openlibrary.org"
-    private let searchFields = "key,title,author_name,author_key,first_publish_year,cover_i,ebook_access,ia,number_of_pages_median"
+    private let gutendexURL = "https://gutendex.com/books"
+    private let searchFields = "key,title,author_name,author_key,first_publish_year,cover_i,ebook_access,ia,number_of_pages_median,id_project_gutenberg"
 
     // MARK: - Init
 
@@ -58,23 +59,51 @@ final class BookService {
         }
     }
 
+    // MARK: - Free books (Project Gutenberg)
+
+    /// Looks for a free edition of the book on Project Gutenberg.
+    /// Returns the link to its plain text, or nil if there is no free edition.
+    func findFreeEdition(of book: Book, completion: @escaping (Result<URL?, NetworkError>) -> Void) {
+        let authorLastName = book.authorNames?.first?.split(separator: " ").last.map(String.init) ?? ""
+        var components = URLComponents(string: gutendexURL)
+        components?.queryItems = [URLQueryItem(name: "search", value: "\(book.title) \(authorLastName)")]
+        guard let url = components?.url else {
+            completion(.failure(.badURL))
+            return
+        }
+        fetch(GutendexResponse.self, from: url) { result in
+            completion(result.map { response in
+                response.results.first { $0.matches(book) }?.plainTextURL
+            })
+        }
+    }
+
+    /// Downloads the whole text of a book and removes the Gutenberg license header and footer.
+    func fetchBookText(from url: URL, completion: @escaping (Result<String, NetworkError>) -> Void) {
+        fetchData(from: url) { result in
+            completion(result.flatMap { data in
+                guard let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else {
+                    return .failure(.decoding)
+                }
+                return .success(GutenbergText.clean(text))
+            })
+        }
+    }
+
     // MARK: - Private helpers
 
-    /// One generic function for every request: download, check, decode,
-    /// then call completion on the main thread so the UI can update safely.
-    private func fetch<T: Decodable>(_ type: T.Type,
-                                     from url: URL,
-                                     completion: @escaping (Result<T, NetworkError>) -> Void) {
-        let decoder = self.decoder
+    /// Downloads raw data, checks the answer, and calls completion on the main thread
+    /// so the UI can be updated safely.
+    private func fetchData(from url: URL, completion: @escaping (Result<Data, NetworkError>) -> Void) {
         session.dataTask(with: url) { data, response, error in
-            let result: Result<T, NetworkError>
+            let result: Result<Data, NetworkError>
 
             if error != nil {
                 result = .failure(.noConnection)
             } else if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
                 result = .failure(.badResponse(statusCode: http.statusCode))
-            } else if let data, let decoded = try? decoder.decode(T.self, from: data) {
-                result = .success(decoded)
+            } else if let data {
+                result = .success(data)
             } else {
                 result = .failure(.decoding)
             }
@@ -83,5 +112,19 @@ final class BookService {
                 completion(result)
             }
         }.resume()
+    }
+
+    /// One generic function for every JSON request: download with fetchData, then decode.
+    private func fetch<T: Decodable>(_ type: T.Type,
+                                     from url: URL,
+                                     completion: @escaping (Result<T, NetworkError>) -> Void) {
+        fetchData(from: url) { [decoder] result in
+            completion(result.flatMap { data in
+                guard let decoded = try? decoder.decode(T.self, from: data) else {
+                    return .failure(.decoding)
+                }
+                return .success(decoded)
+            })
+        }
     }
 }
