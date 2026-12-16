@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="4YG-4r-Z5A">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="tbc-Tc-400">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
@@ -240,7 +240,13 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="stk-Em-054" secondAttribute="trailing" constant="32" id="vck-22-081"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Book Finder" largeTitleDisplayMode="always" id="4jq-jB-gxf"/>
+                    <navigationItem key="navigationItem" title="Book Finder" largeTitleDisplayMode="always" id="4jq-jB-gxf">
+                        <barButtonItem key="rightBarButtonItem" image="line.3.horizontal.decrease.circle" catalog="system" id="sch-Sb-470">
+                            <connections>
+                                <segue destination="sfn-Nc-450" kind="presentation" identifier="presentSortFilter" id="sch-Sg-471"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="activityIndicator" destination="act-In-044" id="out-v1-082"/>
                         <outlet property="emptyView" destination="stk-Em-054" id="out-v2-083"/>
@@ -249,6 +255,7 @@
                         <outlet property="filterSegmentedControl" destination="seg-Ab-002" id="out-v5-086"/>
                         <outlet property="loadingView" destination="stk-Ld-043" id="out-v6-087"/>
                         <outlet property="searchBar" destination="sbr-Ab-001" id="out-v7-088"/>
+                        <outlet property="sortButton" destination="sch-Sb-470" id="out-v9-472"/>
                         <outlet property="tableView" destination="tbl-Ab-004" id="out-v8-089"/>
                         <segue destination="dtv-Vc-050" kind="show" identifier="showDetails" id="sch-Sg-090"/>
                     </connections>
@@ -266,6 +273,7 @@
                         <rect key="frame" x="0.0" y="118" width="393" height="106"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
+                    <tabBarItem key="tabBarItem" title="Search" image="magnifyingglass" catalog="system" id="tbi-S1-403"/>
                     <nil name="viewControllers"/>
                     <connections>
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="t1v-3U-ao8"/>
@@ -278,7 +286,7 @@
         <!--Book Details View Controller-->
         <scene sceneID="dtv-Sc-052">
             <objects>
-                <viewController id="dtv-Vc-050" customClass="BookDetailsViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController hidesBottomBarWhenPushed="YES" id="dtv-Vc-050" customClass="BookDetailsViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="dvw-Vw-001">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -573,7 +581,7 @@
         <!--Reader View Controller-->
         <scene sceneID="rdv-Sc-070">
             <objects>
-                <viewController id="rdv-Vc-060" customClass="ReaderViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController hidesBottomBarWhenPushed="YES" id="rdv-Vc-060" customClass="ReaderViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="rdv-Vw-061">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -912,8 +920,351 @@
             </objects>
             <point key="canvasLocation" x="2580" y="1000"/>
         </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="tbc-Sc-404">
+            <objects>
+                <tabBarController id="tbc-Tc-400" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="tbc-Tb-402">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="83"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="4YG-4r-Z5A" kind="relationship" relationship="viewControllers" id="tbc-R1-401"/>
+                        <segue destination="msn-Nc-410" kind="relationship" relationship="viewControllers" id="tbc-R2-405"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tbc-Fr-406" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1100" y="64.788732394366207"/>
+        </scene>
+        <!--My Shelf Navigation-->
+        <scene sceneID="msn-Sc-411">
+            <objects>
+                <navigationController id="msn-Nc-410" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="My Shelf" image="books.vertical" catalog="system" id="tbi-S2-412"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="msn-Nb-413">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="msv-Vc-420" kind="relationship" relationship="rootViewController" id="msn-Rs-414"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="msn-Fr-415" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-196" y="1000"/>
+        </scene>
+        <!--My Shelf-->
+        <scene sceneID="msv-Sc-416">
+            <objects>
+                <viewController id="msv-Vc-420" customClass="MyShelfViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="msv-Vw-417">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Sg-421">
+                                <rect key="frame" x="16" y="163" width="361" height="32"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Want to Read"/>
+                                    <segment title="Reading"/>
+                                    <segment title="Read"/>
+                                </segments>
+                                <connections>
+                                    <action selector="filterChanged:" destination="msv-Vc-420" eventType="valueChanged" id="msv-Ac-418"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="102" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Tb-422">
+                                <rect key="frame" x="0.0" y="203" width="393" height="649"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="BookCell" id="mscel-Ab-005" customClass="BookCell" customModule="finalproject1" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="103"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mscel-Ab-005" id="mscel-Cv-006">
+                                            <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="103"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="mscov-Im-007">
+                                                    <rect key="frame" x="16" y="6" width="60" height="90"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="90" id="mscov-Ch-009"/>
+                                                        <constraint firstAttribute="width" constant="60" id="mscov-Cw-008"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="mscel-Vs-010">
+                                                    <rect key="frame" x="88" y="8" width="266.66666666666669" height="86"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Hobbit" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mslbl-Ti-011">
+                                                            <rect key="frame" x="0.0" y="0.0" width="266.66666666666669" height="20.333333333333332"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="J.R.R. Tolkien" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mslbl-Au-012">
+                                                            <rect key="frame" x="0.0" y="24.333333333333336" width="266.66666666666669" height="7.6666666666666643"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="mscel-Hs-013">
+                                                            <rect key="frame" x="0.0" y="36" width="266.66666666666669" height="50"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="1937" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mslbl-Yr-014">
+                                                                    <rect key="frame" x="0.0" y="17.333333333333336" width="29.666666666666668" height="15.666666666666664"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <view contentMode="scaleToFill" horizontalHuggingPriority="750" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="msbdg-St-015" userLabel="Status Badge">
+                                                                    <rect key="frame" x="37.666666666666671" y="0.0" width="50" height="50"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Read" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mslbl-St-016">
+                                                                            <rect key="frame" x="7.9999999999999858" y="2" width="34" height="46"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                                                            <color key="textColor" systemColor="systemGreenColor"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                    <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                                                    <constraints>
+                                                                        <constraint firstItem="mslbl-St-016" firstAttribute="top" secondItem="msbdg-St-015" secondAttribute="top" constant="2" id="msbdg-c1-017"/>
+                                                                        <constraint firstAttribute="bottom" secondItem="mslbl-St-016" secondAttribute="bottom" constant="2" id="msbdg-c1-018"/>
+                                                                        <constraint firstItem="mslbl-St-016" firstAttribute="leading" secondItem="msbdg-St-015" secondAttribute="leading" constant="8" id="msbdg-c1-019"/>
+                                                                        <constraint firstAttribute="trailing" secondItem="mslbl-St-016" secondAttribute="trailing" constant="8" id="msbdg-c1-020"/>
+                                                                    </constraints>
+                                                                </view>
+                                                                <view contentMode="scaleToFill" horizontalHuggingPriority="750" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="msbdg-Fr-021" userLabel="Free Badge">
+                                                                    <rect key="frame" x="95.666666666666657" y="0.0" width="84" height="50"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Available to read" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mslbl-Fr-022">
+                                                                            <rect key="frame" x="8" y="2" width="68" height="46"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                                                            <color key="textColor" systemColor="systemGreenColor"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                    <color key="backgroundColor" red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="0.14999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                    <constraints>
+                                                                        <constraint firstItem="mslbl-Fr-022" firstAttribute="top" secondItem="msbdg-Fr-021" secondAttribute="top" constant="2" id="msbdg-c2-023"/>
+                                                                        <constraint firstAttribute="bottom" secondItem="mslbl-Fr-022" secondAttribute="bottom" constant="2" id="msbdg-c2-024"/>
+                                                                        <constraint firstItem="mslbl-Fr-022" firstAttribute="leading" secondItem="msbdg-Fr-021" secondAttribute="leading" constant="8" id="msbdg-c2-025"/>
+                                                                        <constraint firstAttribute="trailing" secondItem="mslbl-Fr-022" secondAttribute="trailing" constant="8" id="msbdg-c2-026"/>
+                                                                    </constraints>
+                                                                </view>
+                                                                <view contentMode="scaleToFill" horizontalHuggingPriority="1" horizontalCompressionResistancePriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="msspc-Vw-027" userLabel="Spacer">
+                                                                    <rect key="frame" x="187.66666666666669" y="0.0" width="79" height="50"/>
+                                                                </view>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="mscov-Im-007" firstAttribute="leading" secondItem="mscel-Cv-006" secondAttribute="leading" constant="16" id="mscel-k1-028"/>
+                                                <constraint firstItem="mscov-Im-007" firstAttribute="top" secondItem="mscel-Cv-006" secondAttribute="top" constant="6" id="mscel-k2-029"/>
+                                                <constraint firstAttribute="bottom" secondItem="mscov-Im-007" secondAttribute="bottom" priority="999" constant="6" id="mscel-k3-030"/>
+                                                <constraint firstItem="mscel-Vs-010" firstAttribute="leading" secondItem="mscov-Im-007" secondAttribute="trailing" constant="12" id="mscel-k4-031"/>
+                                                <constraint firstAttribute="trailing" secondItem="mscel-Vs-010" secondAttribute="trailing" constant="8" id="mscel-k5-032"/>
+                                                <constraint firstItem="mscel-Vs-010" firstAttribute="centerY" secondItem="mscov-Im-007" secondAttribute="centerY" id="mscel-k6-033"/>
+                                                <constraint firstItem="mscel-Vs-010" firstAttribute="top" relation="greaterThanOrEqual" secondItem="mscel-Cv-006" secondAttribute="top" constant="8" id="mscel-k7-034"/>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="mscel-Vs-010" secondAttribute="bottom" constant="8" id="mscel-k8-035"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="authorLabel" destination="mslbl-Au-012" id="msout-c1-036"/>
+                                            <outlet property="coverImageView" destination="mscov-Im-007" id="msout-c2-037"/>
+                                            <outlet property="freeBadgeView" destination="msbdg-Fr-021" id="msout-c3-038"/>
+                                            <outlet property="statusBadgeLabel" destination="mslbl-St-016" id="msout-c4-039"/>
+                                            <outlet property="statusBadgeView" destination="msbdg-St-015" id="msout-c5-040"/>
+                                            <outlet property="titleLabel" destination="mslbl-Ti-011" id="msout-c6-041"/>
+                                            <outlet property="yearLabel" destination="mslbl-Yr-014" id="msout-c7-042"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Em-430" userLabel="Empty View">
+                                <rect key="frame" x="40" y="460" width="313" height="110"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="books.vertical" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Ei-431">
+                                        <rect key="frame" x="134.66666666666666" y="1" width="44" height="42"/>
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="msv-Ew-432"/>
+                                            <constraint firstAttribute="height" constant="44" id="msv-Eh-433"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your shelf is empty" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Et-434">
+                                        <rect key="frame" x="68" y="52" width="177" height="24"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Find a book in Search and tap Add to Shelf." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="msv-Es-435">
+                                        <rect key="frame" x="0.0" y="84" width="313" height="18"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="msv-Sa-436"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="msv-Sg-421" firstAttribute="top" secondItem="msv-Sa-436" secondAttribute="top" constant="8" id="msv-k01-441"/>
+                            <constraint firstItem="msv-Sg-421" firstAttribute="leading" secondItem="msv-Sa-436" secondAttribute="leading" constant="16" id="msv-k02-442"/>
+                            <constraint firstItem="msv-Sa-436" firstAttribute="trailing" secondItem="msv-Sg-421" secondAttribute="trailing" constant="16" id="msv-k03-443"/>
+                            <constraint firstItem="msv-Tb-422" firstAttribute="top" secondItem="msv-Sg-421" secondAttribute="bottom" constant="8" id="msv-k04-444"/>
+                            <constraint firstItem="msv-Tb-422" firstAttribute="leading" secondItem="msv-Vw-417" secondAttribute="leading" id="msv-k05-445"/>
+                            <constraint firstAttribute="trailing" secondItem="msv-Tb-422" secondAttribute="trailing" id="msv-k06-446"/>
+                            <constraint firstAttribute="bottom" secondItem="msv-Tb-422" secondAttribute="bottom" id="msv-k07-447"/>
+                            <constraint firstItem="msv-Em-430" firstAttribute="centerX" secondItem="msv-Vw-417" secondAttribute="centerX" id="msv-k08-448"/>
+                            <constraint firstItem="msv-Em-430" firstAttribute="centerY" secondItem="msv-Tb-422" secondAttribute="centerY" id="msv-k09-449"/>
+                            <constraint firstItem="msv-Em-430" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="msv-Sa-436" secondAttribute="leading" constant="32" id="msv-k10-450"/>
+                            <constraint firstItem="msv-Sa-436" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="msv-Em-430" secondAttribute="trailing" constant="32" id="msv-k11-451"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="My Shelf" largeTitleDisplayMode="always" id="msv-Ni-437"/>
+                    <connections>
+                        <outlet property="emptyView" destination="msv-Em-430" id="msv-o1-452"/>
+                        <outlet property="filterSegmentedControl" destination="msv-Sg-421" id="msv-o2-453"/>
+                        <outlet property="tableView" destination="msv-Tb-422" id="msv-o3-454"/>
+                        <segue destination="dtv-Vc-050" kind="show" identifier="showDetails" id="msv-Sg-440"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="msv-Fr-438" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="730" y="1000"/>
+        </scene>
+        <!--Sort Filter Navigation-->
+        <scene sceneID="sfn-Sc-451">
+            <objects>
+                <navigationController id="sfn-Nc-450" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="sfn-Nb-452">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="sfv-Vc-460" kind="relationship" relationship="rootViewController" id="sfn-Rs-453"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="sfn-Fr-454" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-196" y="1900"/>
+        </scene>
+        <!--Sort & Filter-->
+        <scene sceneID="sfv-Sc-461">
+            <objects>
+                <viewController id="sfv-Vc-460" customClass="SortFilterViewController" customModule="finalproject1" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="sfv-Vw-462">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Fs-463">
+                                <rect key="frame" x="16" y="72" width="361" height="250"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Ss-464" userLabel="Sort Section">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="62"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sort by" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Sl-465">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Sg-466">
+                                                <rect key="frame" x="0.0" y="30" width="361" height="33"/>
+                                                <segments>
+                                                    <segment title="Relevance"/>
+                                                    <segment title="Title A–Z"/>
+                                                    <segment title="Newest"/>
+                                                </segments>
+                                            </segmentedControl>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Ar-467" userLabel="Available Row">
+                                        <rect key="frame" x="0.0" y="86" width="361" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Only available to read" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Al-468">
+                                                <rect key="frame" x="0.0" y="4.6666666666666679" width="302" height="22"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Sw-469">
+                                                <rect key="frame" x="310" y="0.0" width="51" height="31"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Ys-473" userLabel="Year Section">
+                                        <rect key="frame" x="0.0" y="141" width="361" height="64"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Published after" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Yl-474">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="22"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. 1900" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Yt-475">
+                                                <rect key="frame" x="0.0" y="30" width="361" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sfv-Rb-476">
+                                        <rect key="frame" x="0.0" y="229" width="361" height="35"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Reset Filters">
+                                            <color key="baseForegroundColor" systemColor="systemRedColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="resetTapped:" destination="sfv-Vc-460" eventType="touchUpInside" id="sfv-Ra-477"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sfv-Sa-478"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="sfv-Fs-463" firstAttribute="top" secondItem="sfv-Sa-478" secondAttribute="top" constant="16" id="sfv-k1-479"/>
+                            <constraint firstItem="sfv-Fs-463" firstAttribute="leading" secondItem="sfv-Sa-478" secondAttribute="leading" constant="16" id="sfv-k2-480"/>
+                            <constraint firstItem="sfv-Sa-478" firstAttribute="trailing" secondItem="sfv-Fs-463" secondAttribute="trailing" constant="16" id="sfv-k3-481"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Sort &amp; Filter" id="sfv-Ni-482">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="sfv-Cb-483">
+                            <connections>
+                                <action selector="cancelTapped:" destination="sfv-Vc-460" id="sfv-Ca-484"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" style="done" title="Apply" id="sfv-Ab-485">
+                            <connections>
+                                <action selector="applyTapped:" destination="sfv-Vc-460" id="sfv-Aa-486"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="availableSwitch" destination="sfv-Sw-469" id="sfv-o1-487"/>
+                        <outlet property="sortSegmentedControl" destination="sfv-Sg-466" id="sfv-o2-488"/>
+                        <outlet property="yearTextField" destination="sfv-Yt-475" id="sfv-o3-489"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="sfv-Fr-490" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="730" y="1900"/>
+        </scene>
     </scenes>
     <resources>
+        <image name="books.vertical" catalog="system" width="128" height="108"/>
+        <image name="line.3.horizontal.decrease.circle" catalog="system" width="128" height="123"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="122"/>
         <image name="book" catalog="system" width="128" height="99"/>
         <image name="star" catalog="system" width="128" height="116"/>
         <image name="book.closed" catalog="system" width="111" height="128"/>

@@ -30,6 +30,7 @@ final class SearchViewController: UIViewController {
     @IBOutlet private weak var errorView: UIStackView!
     @IBOutlet private weak var errorMessageLabel: UILabel!
     @IBOutlet private weak var emptyView: UIStackView!
+    @IBOutlet private weak var sortButton: UIBarButtonItem!
 
     // MARK: - Properties
 
@@ -37,8 +38,19 @@ final class SearchViewController: UIViewController {
     private let shelfStorage = ShelfStorage.shared
     private let defaultQuery = "classic novels"
     private let detailsSegueIdentifier = "showDetails"
+    private let sortFilterSegueIdentifier = "presentSortFilter"
 
     private var books: [Book] = []
+
+    /// Chosen on the Sort & Filter screen; changing it refreshes the list.
+    private var filter = SearchFilter.default {
+        didSet {
+            updateSortButton()
+            if state.showsResults {
+                showResults()
+            }
+        }
+    }
     private var lastQuery = ""
 
     /// Search-as-you-type: wait until the user stops typing before calling the API.
@@ -50,17 +62,15 @@ final class SearchViewController: UIViewController {
         didSet { render() }
     }
 
-    /// Segment 0 is "All", segments 1...3 are the ShelfStatus cases in order.
     private var selectedStatus: ShelfStatus? {
-        let index = filterSegmentedControl.selectedSegmentIndex
-        guard index > 0, index <= ShelfStatus.allCases.count else { return nil }
-        return ShelfStatus.allCases[index - 1]
+        ShelfStatus.fromFilterSegment(filterSegmentedControl.selectedSegmentIndex)
     }
 
-    /// Books after applying the shelf filter.
+    /// Books after the Sort & Filter settings and the shelf-status segment.
     private var visibleBooks: [Book] {
-        guard let status = selectedStatus else { return books }
-        return books.filter { shelfStorage.entry(for: $0)?.status == status }
+        let filtered = filter.apply(to: books)
+        guard let status = selectedStatus else { return filtered }
+        return filtered.filter { shelfStorage.entry(for: $0)?.status == status }
     }
 
     // MARK: - Lifecycle
@@ -87,12 +97,24 @@ final class SearchViewController: UIViewController {
 
     // MARK: - Navigation
 
-    /// Passes the tapped book forward to the details screen.
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        guard segue.identifier == detailsSegueIdentifier,
-              let details = segue.destination as? BookDetailsViewController,
-              let book = sender as? Book else { return }
-        details.book = book
+        switch segue.identifier ?? "" {
+        case detailsSegueIdentifier:
+            // Passes the tapped book forward to the details screen.
+            guard let details = segue.destination as? BookDetailsViewController,
+                  let book = sender as? Book else { return }
+            details.book = book
+        case sortFilterSegueIdentifier:
+            // The current filter goes forward; the new one comes back through the closure.
+            guard let navigation = segue.destination as? UINavigationController,
+                  let sortFilter = navigation.topViewController as? SortFilterViewController else { return }
+            sortFilter.filter = filter
+            sortFilter.onApply = { [weak self] newFilter in
+                self?.filter = newFilter
+            }
+        default:
+            break
+        }
     }
 
     // MARK: - Actions
@@ -130,6 +152,12 @@ final class SearchViewController: UIViewController {
     }
 
     // MARK: - UI updates
+
+    /// A filled icon shows that a filter is on.
+    private func updateSortButton() {
+        let name = filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle"
+        sortButton.image = UIImage(systemName: name)
+    }
 
     private func showResults() {
         state = visibleBooks.isEmpty ? .empty : .loaded
