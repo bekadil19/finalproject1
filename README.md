@@ -2,7 +2,7 @@
 
 **Book Finder** is a UIKit app to search books, read free classics and keep your own reading shelf.
 
-**Author:** Mustafa Nuradil (individual project, iOS Development final project, KBTU)
+**Author:** Mustafa Bekadil (individual project, iOS Development final project, KBTU)
 
 ---
 
