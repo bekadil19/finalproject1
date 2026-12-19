@@ -1,22 +1,12 @@
 import UIKit
 import Kingfisher
 
-// MARK: - Delegate protocol
-
-/// Our own delegate: the Add to Shelf screen sends the result back to the screen that opened it.
-/// AnyObject lets the delegate property be `weak`, so the two screens don't keep each other in memory.
 protocol AddToShelfViewControllerDelegate: AnyObject {
     func addToShelfViewController(_ controller: AddToShelfViewController, didSave entry: ShelfEntry)
     func addToShelfViewController(_ controller: AddToShelfViewController, didRemove book: Book)
 }
 
-// MARK: - Add to Shelf screen
-
-/// Modal form: shelf status, star rating, favorite switch and a note.
 final class AddToShelfViewController: UIViewController {
-
-    // MARK: - Outlets
-
     @IBOutlet private weak var coverImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var authorLabel: UILabel!
@@ -26,9 +16,6 @@ final class AddToShelfViewController: UIViewController {
     @IBOutlet private weak var noteTextView: UITextView!
     @IBOutlet private weak var removeButton: UIButton!
 
-    // MARK: - Properties
-
-    /// Passed forward by the details screen.
     var book: Book?
     var existingEntry: ShelfEntry?
     weak var delegate: AddToShelfViewControllerDelegate?
@@ -37,15 +24,11 @@ final class AddToShelfViewController: UIViewController {
         didSet { updateStars() }
     }
 
-    // MARK: - Lifecycle
-
     override func viewDidLoad() {
         super.viewDidLoad()
         setupAppearance()
         fillForm()
     }
-
-    // MARK: - Actions
 
     @IBAction private func cancelTapped(_ sender: UIBarButtonItem) {
         dismiss(animated: true)
@@ -72,13 +55,9 @@ final class AddToShelfViewController: UIViewController {
         dismiss(animated: true)
     }
 
-    /// Each star button has a tag from 1 to 5 set in the storyboard.
-    /// Tapping the same star again clears the rating.
     @IBAction private func starTapped(_ sender: UIButton) {
         rating = (rating == sender.tag) ? 0 : sender.tag
     }
-
-    // MARK: - Setup
 
     private func setupAppearance() {
         coverImageView.layer.cornerRadius = 6
@@ -89,7 +68,6 @@ final class AddToShelfViewController: UIViewController {
         noteTextView.textContainerInset = UIEdgeInsets(top: 10, left: 8, bottom: 10, right: 8)
     }
 
-    /// New book: empty form. Book already on the shelf: show the saved values.
     private func fillForm() {
         guard let book else { return }
         titleLabel.text = book.title
@@ -109,8 +87,6 @@ final class AddToShelfViewController: UIViewController {
             removeButton.isHidden = true
         }
     }
-
-    // MARK: - UI updates
 
     private func updateStars() {
         for button in starButtons {

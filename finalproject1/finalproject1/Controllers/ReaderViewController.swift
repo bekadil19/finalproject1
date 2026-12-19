@@ -1,18 +1,11 @@
 import UIKit
 
-/// Our own reader: downloads the plain text of a free book from Project Gutenberg and shows it.
 final class ReaderViewController: UIViewController {
-
-    // MARK: - Outlets
-
     @IBOutlet private weak var textView: UITextView!
     @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
     @IBOutlet private weak var errorView: UIStackView!
     @IBOutlet private weak var errorMessageLabel: UILabel!
 
-    // MARK: - Properties
-
-    /// Passed forward from the details screen.
     var textURL: URL?
     var bookTitle: String?
 
@@ -21,8 +14,6 @@ final class ReaderViewController: UIViewController {
     private let fontSizeStep: CGFloat = 2
     private var fontSize: CGFloat = 18
 
-    // MARK: - Lifecycle
-
     override func viewDidLoad() {
         super.viewDidLoad()
         title = bookTitle
@@ -30,8 +21,6 @@ final class ReaderViewController: UIViewController {
         applyFontSize()
         loadBook()
     }
-
-    // MARK: - Actions
 
     @IBAction private func retryTapped(_ sender: UIButton) {
         loadBook()
@@ -44,8 +33,6 @@ final class ReaderViewController: UIViewController {
     @IBAction private func decreaseFontTapped(_ sender: UIBarButtonItem) {
         changeFontSize(by: -fontSizeStep)
     }
-
-    // MARK: - Networking
 
     private func loadBook() {
         guard let textURL else {
@@ -70,8 +57,6 @@ final class ReaderViewController: UIViewController {
             }
         }
     }
-
-    // MARK: - UI updates
 
     private func showError(_ message: String) {
         activityIndicator.stopAnimating()

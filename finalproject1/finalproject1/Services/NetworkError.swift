@@ -1,6 +1,5 @@
 import Foundation
 
-/// Everything that can go wrong with a request, with a message for the error screen.
 enum NetworkError: Error {
     case badURL
     case noConnection

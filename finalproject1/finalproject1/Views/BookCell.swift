@@ -1,14 +1,8 @@
 import UIKit
 import Kingfisher
 
-/// Custom table view cell: cover, title, author, year and badges.
 final class BookCell: UITableViewCell {
-
-    // MARK: - Constants
-
     static let reuseIdentifier = "BookCell"
-
-    // MARK: - Outlets
 
     @IBOutlet private weak var coverImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
@@ -18,14 +12,10 @@ final class BookCell: UITableViewCell {
     @IBOutlet private weak var statusBadgeLabel: UILabel!
     @IBOutlet private weak var freeBadgeView: UIView!
 
-    // MARK: - Properties
-
     private let placeholder = UIImage(
         systemName: "book.closed",
         withConfiguration: UIImage.SymbolConfiguration(pointSize: 22)
     )
-
-    // MARK: - Lifecycle
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -37,8 +27,6 @@ final class BookCell: UITableViewCell {
         freeBadgeView.layer.cornerRadius = 6
     }
 
-    /// Cells are reused while scrolling. Without this, a reused cell could
-    /// briefly show the cover of another book ("wrong image after scrolling").
     override func prepareForReuse() {
         super.prepareForReuse()
         coverImageView.kf.cancelDownloadTask()
@@ -48,8 +36,6 @@ final class BookCell: UITableViewCell {
         freeBadgeView.isHidden = true
     }
 
-    // MARK: - Configuration
-
     func configure(with book: Book, shelfStatus: ShelfStatus?) {
         titleLabel.text = book.title
         authorLabel.text = book.authorText
@@ -58,8 +44,6 @@ final class BookCell: UITableViewCell {
         configureStatusBadge(shelfStatus)
         freeBadgeView.isHidden = !book.isFreeToRead
     }
-
-    // MARK: - Private helpers
 
     private func configureCover(url: URL?) {
         coverImageView.contentMode = .center

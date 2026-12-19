@@ -1,9 +1,5 @@
 import Foundation
 
-// MARK: - Shelf status
-
-/// Where the book is on the user's shelf.
-/// Used by the segmented controls on the Search, My Shelf and Add to Shelf screens.
 enum ShelfStatus: String, Codable, CaseIterable {
     case wantToRead
     case reading
@@ -18,13 +14,10 @@ enum ShelfStatus: String, Codable, CaseIterable {
     }
 }
 
-// MARK: - Shelf entry
-
-/// A book saved by the user, with everything from the Add to Shelf form.
 struct ShelfEntry: Codable {
     let book: Book
     var status: ShelfStatus
-    var rating: Int          // 0...5 stars
+    var rating: Int
     var isFavorite: Bool
     var note: String
 }

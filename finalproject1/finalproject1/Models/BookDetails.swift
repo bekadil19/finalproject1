@@ -1,10 +1,5 @@
 import Foundation
 
-// MARK: - Book details
-
-/// Answer of https://openlibrary.org/works/{id}.json
-/// "description" is sometimes a plain string and sometimes an object
-/// like {"type": "/type/text", "value": "..."}, so we decode it by hand.
 struct BookDetails: Decodable {
     let description: String?
     let subjects: [String]?
@@ -28,14 +23,10 @@ struct BookDetails: Decodable {
     }
 }
 
-/// The object form of a text field: {"type": "...", "value": "..."}
 struct TextValue: Decodable {
     let value: String
 }
 
-// MARK: - Ratings
-
-/// Answer of https://openlibrary.org/works/{id}/ratings.json
 struct RatingsResponse: Decodable {
     let summary: Summary
 

@@ -1,21 +1,13 @@
 import UIKit
 
-/// Second tab: books the user saved on the shelf, filtered by status.
 final class MyShelfViewController: UIViewController {
-
-    // MARK: - Outlets
-
     @IBOutlet private weak var filterSegmentedControl: UISegmentedControl!
     @IBOutlet private weak var tableView: UITableView!
     @IBOutlet private weak var emptyView: UIStackView!
 
-    // MARK: - Properties
-
     private let shelfStorage = ShelfStorage.shared
     private let detailsSegueIdentifier = "showDetails"
     private var entries: [ShelfEntry] = []
-
-    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,13 +15,10 @@ final class MyShelfViewController: UIViewController {
         tableView.delegate = self
     }
 
-    /// The shelf can change on other screens, so it is reloaded every time the tab appears.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         reloadShelf()
     }
-
-    // MARK: - Navigation
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         guard segue.identifier == detailsSegueIdentifier,
@@ -38,13 +27,9 @@ final class MyShelfViewController: UIViewController {
         details.book = book
     }
 
-    // MARK: - Actions
-
     @IBAction private func filterChanged(_ sender: UISegmentedControl) {
         reloadShelf()
     }
-
-    // MARK: - Private helpers
 
     private func reloadShelf() {
         let status = ShelfStatus.fromFilterSegment(filterSegmentedControl.selectedSegmentIndex)
@@ -58,10 +43,7 @@ final class MyShelfViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource
-
 extension MyShelfViewController: UITableViewDataSource {
-
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         entries.count
     }
@@ -79,15 +61,11 @@ extension MyShelfViewController: UITableViewDataSource {
     }
 }
 
-// MARK: - UITableViewDelegate
-
 extension MyShelfViewController: UITableViewDelegate {
-
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         performSegue(withIdentifier: detailsSegueIdentifier, sender: entries[indexPath.row].book)
     }
 
-    /// Swipe left to remove a book from the shelf.
     func tableView(_ tableView: UITableView,
                    trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         let remove = UIContextualAction(style: .destructive, title: "Remove") { [weak self] _, _, completion in

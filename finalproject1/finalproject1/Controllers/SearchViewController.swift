@@ -1,17 +1,12 @@
 import UIKit
 
-/// Main screen: search books, filter them by shelf status, show loading / error / empty states.
 final class SearchViewController: UIViewController {
-
-    // MARK: - Types
-
     private enum ViewState {
         case loading
         case loaded
         case empty
         case error(String)
 
-        /// True when the screen shows search results (a list or "nothing found").
         var showsResults: Bool {
             switch self {
             case .loaded, .empty: return true
@@ -19,8 +14,6 @@ final class SearchViewController: UIViewController {
             }
         }
     }
-
-    // MARK: - Outlets
 
     @IBOutlet private weak var searchBar: UISearchBar!
     @IBOutlet private weak var filterSegmentedControl: UISegmentedControl!
@@ -32,8 +25,6 @@ final class SearchViewController: UIViewController {
     @IBOutlet private weak var emptyView: UIStackView!
     @IBOutlet private weak var sortButton: UIBarButtonItem!
 
-    // MARK: - Properties
-
     private let bookService = BookService.shared
     private let shelfStorage = ShelfStorage.shared
     private let defaultQuery = "classic novels"
@@ -42,7 +33,6 @@ final class SearchViewController: UIViewController {
 
     private var books: [Book] = []
 
-    /// Chosen on the Sort & Filter screen; changing it refreshes the list.
     private var filter = SearchFilter.default {
         didSet {
             updateSortButton()
@@ -53,7 +43,6 @@ final class SearchViewController: UIViewController {
     }
     private var lastQuery = ""
 
-    /// Search-as-you-type: wait until the user stops typing before calling the API.
     private let searchDelay: TimeInterval = 0.5
     private let minimumQueryLength = 3
     private var pendingSearch: DispatchWorkItem?
@@ -66,14 +55,11 @@ final class SearchViewController: UIViewController {
         ShelfStatus.fromFilterSegment(filterSegmentedControl.selectedSegmentIndex)
     }
 
-    /// Books after the Sort & Filter settings and the shelf-status segment.
     private var visibleBooks: [Book] {
         let filtered = filter.apply(to: books)
         guard let status = selectedStatus else { return filtered }
         return filtered.filter { shelfStorage.entry(for: $0)?.status == status }
     }
-
-    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -89,23 +75,18 @@ final class SearchViewController: UIViewController {
         if let selected = tableView.indexPathForSelectedRow {
             tableView.deselectRow(at: selected, animated: true)
         }
-        // Shelf badges may have changed on another screen.
         if state.showsResults {
             showResults()
         }
     }
 
-    // MARK: - Navigation
-
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         switch segue.identifier ?? "" {
         case detailsSegueIdentifier:
-            // Passes the tapped book forward to the details screen.
             guard let details = segue.destination as? BookDetailsViewController,
                   let book = sender as? Book else { return }
             details.book = book
         case sortFilterSegueIdentifier:
-            // The current filter goes forward; the new one comes back through the closure.
             guard let navigation = segue.destination as? UINavigationController,
                   let sortFilter = navigation.topViewController as? SortFilterViewController else { return }
             sortFilter.filter = filter
@@ -117,8 +98,6 @@ final class SearchViewController: UIViewController {
         }
     }
 
-    // MARK: - Actions
-
     @IBAction private func filterChanged(_ sender: UISegmentedControl) {
         if state.showsResults {
             showResults()
@@ -128,8 +107,6 @@ final class SearchViewController: UIViewController {
     @IBAction private func retryTapped(_ sender: UIButton) {
         search(query: lastQuery.isEmpty ? defaultQuery : lastQuery)
     }
-
-    // MARK: - Networking
 
     private func search(query: String) {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -151,9 +128,6 @@ final class SearchViewController: UIViewController {
         }
     }
 
-    // MARK: - UI updates
-
-    /// A filled icon shows that a filter is on.
     private func updateSortButton() {
         let name = filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle"
         sortButton.image = UIImage(systemName: name)
@@ -192,10 +166,7 @@ final class SearchViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource
-
 extension SearchViewController: UITableViewDataSource {
-
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         visibleBooks.count
     }
@@ -213,27 +184,19 @@ extension SearchViewController: UITableViewDataSource {
     }
 }
 
-// MARK: - UITableViewDelegate
-
 extension SearchViewController: UITableViewDelegate {
-
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let book = visibleBooks[indexPath.row]
         performSegue(withIdentifier: detailsSegueIdentifier, sender: book)
     }
 }
 
-// MARK: - UISearchBarDelegate
-
 extension SearchViewController: UISearchBarDelegate {
-
-    /// Called on every typed or deleted character.
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         pendingSearch?.cancel()
 
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         if query.isEmpty {
-            // The field was cleared (for example with the ⓧ button): show the default list again.
             search(query: defaultQuery)
             return
         }
@@ -246,7 +209,6 @@ extension SearchViewController: UISearchBarDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + searchDelay, execute: workItem)
     }
 
-    /// Return key: search right away, without waiting.
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         pendingSearch?.cancel()
         searchBar.resignFirstResponder()

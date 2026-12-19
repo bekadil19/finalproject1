@@ -1,16 +1,11 @@
 import Foundation
 
-// MARK: - Sort order
-
 enum SortOrder: Int, CaseIterable {
-    case relevance      // the order Open Library returned
-    case title          // A → Z
-    case newest         // newest first publish year first
+    case relevance
+    case title
+    case newest
 }
 
-// MARK: - Search filter
-
-/// Settings chosen on the Sort & Filter screen. A struct: just values, copied when passed around.
 struct SearchFilter: Equatable {
     var sortOrder: SortOrder = .relevance
     var onlyAvailableToRead = false
@@ -18,12 +13,10 @@ struct SearchFilter: Equatable {
 
     static let `default` = SearchFilter()
 
-    /// True when anything differs from the default (used to highlight the Sort button).
     var isActive: Bool {
         self != .default
     }
 
-    /// Filters and sorts the loaded search results.
     func apply(to books: [Book]) -> [Book] {
         var result = books
         if onlyAvailableToRead {
